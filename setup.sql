@@ -389,6 +389,10 @@ revoke insert, update, delete, truncate on rooms, participants, items, bids, mes
 revoke execute on function sys(uuid, text), close_item(bigint, boolean), lock_room(uuid), lock_host(uuid)
   from public, anon, authenticated;
 
+-- Newer Supabase projects need this so signed-in players can read (rules above still apply).
+grant usage on schema public to authenticated;
+grant select on rooms, participants, items, bids, messages, transactions to authenticated;
+
 -- ========== LIVE UPDATES ==========
 alter publication supabase_realtime add table rooms, participants, items, bids, messages, transactions;
 
