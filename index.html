@@ -1,111 +1,169 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Auction Room</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <!-- short error / info messages -->
-  <p id="toast" role="status" hidden></p>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Auction Room</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- short error / info messages -->
+    <p id="toast" role="status" hidden></p>
 
-  <!-- SCREEN 1: entry -->
-  <main id="lobby" class="card">
-    <h1>Auction Room</h1>
-    <input id="username" placeholder="Your name" maxlength="20">
-    <button id="createBtn">Create room</button>
-    <input id="roomCode" placeholder="Room ID" maxlength="8">
-    <button id="joinBtn">Join room</button>
-  </main>
+    <!-- SCREEN 1: entry -->
+    <main id="lobby" class="card">
+      <h1>Auction Room</h1>
+      <input id="username" placeholder="Your name" maxlength="20" />
+      <button id="createBtn">Create room</button>
+      <input id="roomCode" placeholder="Room ID" maxlength="8" />
+      <button id="joinBtn">Join room</button>
+    </main>
 
-  <!-- SCREEN 2: the auction room -->
-  <div id="room" hidden>
-    <header>
-      <div>Room <strong id="codeText"></strong> · <span id="statusText"></span></div>
-      <div class="row">
-        <button id="copyBtn">Copy invite link</button>
-        <button id="leaveBtn" class="ghost">Leave</button>
-      </div>
-    </header>
-
-    <div class="layout">
-      <section>
-        <div class="card">
-          <img id="itemImage" alt="" hidden>
-          <h2 id="itemName"></h2>
-          <p id="itemDesc"></p>
-          <p id="startPrice" class="muted"></p>
-          <p id="highBid" class="big"></p>
-          <p id="highBidder"></p>
-          <p id="timer" class="big"></p>
-          <form id="bidForm" class="row">
-            <input id="bidAmount" type="number" min="1" step="1" placeholder="Your bid" required>
-            <button>Bid</button>
-          </form>
+    <!-- SCREEN 2: the auction room -->
+    <div id="room" hidden>
+      <header>
+        <div>
+          Room <strong id="codeText"></strong> · <span id="statusText"></span>
         </div>
+        <div class="row">
+          <button id="copyBtn">Copy invite link</button>
+          <button id="leaveBtn" class="ghost">Leave</button>
+        </div>
+      </header>
 
-        <!-- Host only. Hiding is for looks; the DATABASE enforces the rule. -->
-        <div id="hostPanel" class="card" hidden>
-          <h3>Auction controls</h3>
-          <div class="row">
-            <button data-auction="start">Start</button>
-            <button data-auction="pause">Pause</button>
-            <button data-auction="resume">Resume</button>
-            <button data-auction="end">End auction</button>
-            <button data-auction="close" class="ghost">Close room</button>
+      <div class="layout">
+        <section>
+          <div class="card">
+            <img id="itemImage" alt="" hidden />
+            <h2 id="itemName"></h2>
+            <p id="itemDesc"></p>
+            <p id="startPrice" class="muted"></p>
+            <p id="highBid" class="big"></p>
+            <p id="highBidder"></p>
+            <p id="timer" class="big"></p>
+            <form id="bidForm" class="row">
+              <input
+                id="bidAmount"
+                type="number"
+                min="1"
+                step="1"
+                placeholder="Your bid"
+                required
+              />
+              <button>Bid</button>
+            </form>
           </div>
-          <div class="row">
-            <button id="soldBtn">Sold</button>
-            <button id="unsoldBtn">Unsold</button>
-            <button id="nextBtn">Next item</button>
-          </div>
-          <h3>Timer</h3>
-          <div class="row">
-            <label><input id="timerOn" type="checkbox"> Enabled</label>
-            <input id="timerSecs" type="number" min="5" max="3600" aria-label="Seconds">
-            <button id="saveTimer">Save</button>
-          </div>
-          <div class="row">
-            <button data-timer="start">Start / restart</button>
-            <button data-timer="stop">Stop</button>
-            <button data-timer="extend">+30 seconds</button>
-          </div>
-          <h3 id="formTitle">Add item</h3>
-          <form id="itemForm">
-            <input id="fName" placeholder="Item name" maxlength="60" required>
-            <textarea id="fDesc" placeholder="Description" maxlength="500"></textarea>
-            <input id="fStart" type="number" min="1" placeholder="Starting price" required>
-            <input id="fInc" type="number" min="1" placeholder="Minimum increment" required>
-            <input id="fImage" type="file" accept="image/png,image/jpeg,image/webp">
+
+          <!-- Host only. Hiding is for looks; the DATABASE enforces the rule. -->
+          <div id="hostPanel" class="card" hidden>
+            <h3>Auction controls</h3>
             <div class="row">
-              <button>Save item</button>
-              <button type="reset" class="ghost">Clear</button>
+              <button data-auction="start">Start</button>
+              <button data-auction="pause">Pause</button>
+              <button data-auction="resume">Resume</button>
+              <button data-auction="end">End auction</button>
+              <button data-auction="close" class="ghost">Close room</button>
             </div>
-          </form>
-        </div>
+            <div class="row">
+              <button id="soldBtn">Sold</button>
+              <button id="unsoldBtn">Unsold</button>
+              <button id="nextBtn">Next item</button>
+            </div>
+            <h3>Timer</h3>
+            <div class="row">
+              <label><input id="timerOn" type="checkbox" /> Enabled</label>
+              <input
+                id="timerSecs"
+                type="number"
+                min="5"
+                max="3600"
+                aria-label="Seconds"
+              />
+              <button id="saveTimer">Save</button>
+            </div>
+            <div class="row">
+              <button data-timer="start">Start / restart</button>
+              <button data-timer="stop">Stop</button>
+              <button data-timer="extend">+30 seconds</button>
+            </div>
+            <h3 id="formTitle">Add item</h3>
+            <form id="itemForm">
+              <input
+                id="fName"
+                placeholder="Item name"
+                maxlength="60"
+                required
+              />
+              <textarea
+                id="fDesc"
+                placeholder="Description"
+                maxlength="500"
+              ></textarea>
+              <input
+                id="fStart"
+                type="number"
+                min="1"
+                placeholder="Starting price"
+                required
+              />
+              <input
+                id="fInc"
+                type="number"
+                min="1"
+                placeholder="Minimum increment"
+                required
+              />
+              <input
+                id="fImage"
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+              />
+              <div class="row">
+                <button>Save item</button>
+                <button type="reset" class="ghost">Clear</button>
+              </div>
+            </form>
+          </div>
 
-        <div class="card"><h3>Items and results</h3><ul id="itemList"></ul></div>
-      </section>
+          <div class="card">
+            <h3>Items and results</h3>
+            <ul id="itemList"></ul>
+          </div>
+        </section>
 
-      <aside>
-        <div class="card">
-          <h3>Chat</h3>
-          <ul id="chatList" class="scroll"></ul>
-          <form id="chatForm" class="row">
-            <input id="chatInput" placeholder="Message" maxlength="300" required>
-            <button>Send</button>
-          </form>
-        </div>
-        <div class="card"><h3>Participants</h3><ul id="peopleList"></ul></div>
-        <div class="card"><h3>Bids on this item</h3><ul id="bidList" class="scroll"></ul></div>
-      </aside>
+        <aside>
+          <div class="card">
+            <h3>Chat</h3>
+            <ul id="chatList" class="scroll"></ul>
+            <form id="chatForm" class="row">
+              <input
+                id="chatInput"
+                placeholder="Message"
+                maxlength="300"
+                required
+              />
+              <button>Send</button>
+            </form>
+          </div>
+          <div class="card">
+            <h3>Participants</h3>
+            <ul id="peopleList"></ul>
+          </div>
+          <div class="card">
+            <h3>Bids on this item</h3>
+            <ul id="bidList" class="scroll"></ul>
+          </div>
+        </aside>
+      </div>
     </div>
-  </div>
 
-  <!-- order matters: library, then settings, then our code -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="config.js"></script>
-  <script src="app.js"></script>
-</body>
+    <!-- order matters: library, then settings, then our code -->
+    <script>
+      window.onerror = (msg) => alert(msg);
+      window.onunhandledrejection = (e) => alert(e.reason.message || e.reason);
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
 </html>
